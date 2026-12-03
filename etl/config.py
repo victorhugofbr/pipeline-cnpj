@@ -25,7 +25,9 @@ class Configuracoes(BaseSettings):
         extra="ignore",  # o .env pode ter outras variáveis que não interessam ao ETL
     )
 
-    postgres_host: str = "localhost"
+    # 127.0.0.1 em vez de "localhost": no Windows, "localhost" tenta primeiro o IPv6 (::1),
+    # onde o Docker não escuta, e a conexão espera ~2 minutos antes de tentar o IPv4.
+    postgres_host: str = "127.0.0.1"
     postgres_port: int = Field(default=5432, ge=1, le=65535)
     postgres_db: str
     postgres_user: str
